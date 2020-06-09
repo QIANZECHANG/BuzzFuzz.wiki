@@ -14,10 +14,10 @@
       * syscall: [read](https://linuxjm.osdn.jp/html/LDP_man-pages/man2/read.2.html) (syscall number: 0)　　　　　　　　 
 * 手順:
     * 注意点: Taint SouceとTaint Sinkがともにsyscall readを注目するため、  
-read( ssize_t read(int fd, void *buf, size_t count); )  
+`ssize_t read(int fd, void *buf, size_t count);`<br>
 の*bufパラメータをcheckし、colorがない場合でcolorをつけ、colorがある場合でalertする。
     1. 読み込んだバイトを全部colorをつける。
-    2. mmap( void *mmap(void *addr, size_t length, int prot, int flags, int fd, off_t offset); )  
+    2. `void *mmap(void *addr, size_t length, int prot, int flags, int fd, off_t offset);`<br>
 のlengthパラメータをcheckする。colorがある場合は、リターンするアドレスに同じなcolorをつける。
     3. readの*bufパラメータをcheckし、colorがある場合はalertする。
     4. 影響があるバイト列をhash tableに記録する。

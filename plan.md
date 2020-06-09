@@ -1,17 +1,17 @@
 * 検査対象プログラム: [jpegをRGBからGREYに変換する](https://github.com/QIANZECHANG/BuzzFuzz/blob/master/program/program_2.c)
 * Taint Source: 
-    1. jpeg_read_header(&cinfo, TRUE); 
-    * 機能: jpegファイルのヘッダを読み込む。width,height,color channelが得られる。
-    * syscall: [read](https://linuxjm.osdn.jp/html/LDP_man-pages/man2/read.2.html) (syscall number: 0) 
-    2. alloc_jpeg(jpegData);
-    * 機能: 大きさがsizeof(uint8_t)*width*height*color channelのメモリ領域をmallocする。
-    * syscall: 
-      * [brk](https://linuxjm.osdn.jp/html/LDP_man-pages/man2/brk.2.html) (syscall number: 12) **x**
-      * [mmap](https://linuxjm.osdn.jp/html/LDP_man-pages/man2/mmap.2.html) (syscall number: 9)
+    * **jpeg_read_header(&cinfo, TRUE);** 
+      * 機能: jpegファイルのヘッダを読み込む。width,height,color channelが得られる。
+      * syscall: [read](https://linuxjm.osdn.jp/html/LDP_man-pages/man2/read.2.html) (syscall number: 0) 
+    * **alloc_jpeg(jpegData);**
+      * 機能: 大きさがsizeof(uint8_t)*width*height*color channelのメモリ領域をmallocする。
+      * syscall: 
+        * [brk](https://linuxjm.osdn.jp/html/LDP_man-pages/man2/brk.2.html) (syscall number: 12) **x**
+        * [mmap](https://linuxjm.osdn.jp/html/LDP_man-pages/man2/mmap.2.html) (syscall number: 9)
 * Taint Sink:
-    1. jpeg_read_scanlines(&cinfo, &row, 1); 
-    * 機能: &cinfoから一行ずつで画素値を読んで&rowに保存する。
-    * syscall: [read](https://linuxjm.osdn.jp/html/LDP_man-pages/man2/read.2.html) (syscall number: 0)　　　　　　　　 
+    * **jpeg_read_scanlines(&cinfo, &row, 1);** 
+      * 機能: &cinfoから一行ずつで画素値を読んで&rowに保存する。
+      * syscall: [read](https://linuxjm.osdn.jp/html/LDP_man-pages/man2/read.2.html) (syscall number: 0)　　　　　　　　 
 * 手順:
     * 注意点: Taint SouceとTaint Sinkがともにsyscall readを注目するため、  
 read( ssize_t read(int fd, void *buf, size_t count); )  

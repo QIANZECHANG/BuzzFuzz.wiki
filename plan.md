@@ -1,3 +1,4 @@
+* 検査対象プログラム: [jpegをRGBからGREYに変換する](https://github.com/QIANZECHANG/BuzzFuzz/blob/master/program/program_2.c)
 * Taint Source: 
     1. jpeg_read_header(&cinfo, TRUE); 
     * 機能: jpegファイルのヘッダを読み込む。width,height,color channelが得られる。
@@ -12,11 +13,13 @@
     * 機能: &cinfoから一行ずつで画素値を読んで&rowに保存する。
     * syscall: [read](https://linuxjm.osdn.jp/html/LDP_man-pages/man2/read.2.html) (syscall number: 0)　　　　　　　　 
 * 手順:
-    1. 読み込んだバイトを全部colorをつける。 
+    * 注意点: Taint SouceとTaint Sinkがともにsyscall readを注目するため、  
+read( ssize_t read(int fd, void *buf, size_t count); )  
+の*bufパラメータをcheckし、colorがない場合でcolorをつけ、colorがある場合でalertする。
+    1. 読み込んだバイトを全部colorをつける。
     2. mmap( void *mmap(void *addr, size_t length, int prot, int flags, int fd, off_t offset); )  
 のlengthパラメータをcheckする。colorがある場合は、リターンするアドレスに同じなcolorをつける。
-    3. read( ssize_t read(int fd, void *buf, size_t count); )  
-の*bufパラメータをcheckする。colorがある場合は、alertする。
+    3. readの*bufパラメータをcheckし、colorがある場合はalertする。
     4. 影響があるバイト列をhash tableに記録する。
     5. hash tableを参考してfuzzed input testを生成する。
 * 議論:

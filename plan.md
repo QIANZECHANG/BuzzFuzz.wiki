@@ -25,4 +25,4 @@
 * 議論:
     1. brk( int brk(void *addr);  )はプログラムブレーク(program break)の場所を変更するだけなので、jpeg imageのsizeの影響を受けない。だから、mmapに注目するだけでいいと考える。
     2. 現時点で、BuzzFuzzの全部の機能を実現する方法をまだ考えない。（例えば、全部のsyscallをattack pointとする）
-    3. mallocのときに、length=sizeof(uint8_t)*width*height*color channelのような演算があるため、演算式に対してのTaint Tracingも必要があると考える。演算結果にcolorをつける方法がよくわからない。
+    

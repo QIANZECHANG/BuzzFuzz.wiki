@@ -6,7 +6,7 @@
     * **alloc_jpeg(jpegData);**
       * 機能: 大きさがsizeof(uint8_t)*width*height*color channelのメモリ領域をmallocする。
       * syscall: 
-        * [brk](https://linuxjm.osdn.jp/html/LDP_man-pages/man2/brk.2.html) (syscall number: 12) **x**
+        * [brk](https://linuxjm.osdn.jp/html/LDP_man-pages/man2/brk.2.html) (syscall number: 12) 
         * [mmap](https://linuxjm.osdn.jp/html/LDP_man-pages/man2/mmap.2.html) (syscall number: 9)
 * Taint Sink:
     * **jpeg_read_scanlines(&cinfo, &row, 1);** 
@@ -22,7 +22,5 @@
     3. readの*bufパラメータをcheckし、colorがある場合はalertする。
     4. 影響があるバイト列をhash tableに記録する。
     5. hash tableを参考してfuzzed input testを生成する。
-* 議論:
-    1. brk( int brk(void *addr);  )はプログラムブレーク(program break)の場所を変更するだけなので、jpeg imageのsizeの影響を受けない。だから、mmapに注目するだけでいいと考える。
-    2. 現時点で、BuzzFuzzの全部の機能を実現する方法をまだ考えない。（例えば、全部のsyscallをattack pointとする）
+
     
